@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сбер - Анимированный логотип</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    
+    body {
+      background: radial-gradient(ellipse at center, #1a1a2e 0%, #0a0a15 50%, #050508 100%);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+    
+    #canvas-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+    }
+    
+    canvas {
+      display: block;
+    }
+    
+    .controls {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: flex;
+      gap: 15px;
+    }
+    
+    .btn {
+      padding: 12px 28px;
+      background: rgba(33, 160, 56, 0.2);
+      border: 1px solid rgba(33, 160, 56, 0.5);
+      color: #21A038;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+      text-transform: uppercase;
+    }
+    
+    .btn:hover {
+      background: rgba(33, 160, 56, 0.4);
+      border-color: #21A038;
+      box-shadow: 0 0 20px rgba(33, 160, 56, 0.3);
+    }
+    
+    .info {
+      position: fixed;
+      top: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      z-index: 100;
+    }
+    
+    #sber-gradient-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+      overflow: hidden;
+    }
+    
+    #sber-gradient-bg::before,
+    #sber-gradient-bg::after,
+    #sber-gradient-bg .gradient-layer {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      border-radius: 50%;
+    }
+    
+    #sber-gradient-bg::before {
+      background: radial-gradient(ellipse at center, #FFDD00 0%, transparent 70%);
+      top: 30%;
+      left: -30%;
+      animation: pulseYellow 6s ease-in-out infinite;
+    }
+    
+    #sber-gradient-bg::after {
+      background: radial-gradient(ellipse at center, #0085FF 0%, transparent 70%);
+      top: -50%;
+      left: 30%;
+      animation: pulseBlue 7s ease-in-out infinite;
+    }
+    
+    #sber-gradient-bg .gradient-layer {
+      background: radial-gradient(ellipse at center, #21A038 0%, transparent 70%);
+      top: -10%;
+      left: -10%;
+      animation: pulseGreen 5s ease-in-out infinite;
+    }
+    
+    @keyframes pulseYellow {
+      0%, 100% {
+        transform: scale(1) translate(0, 0);
+      }
+      50% {
+        transform: scale(1.1) translate(5%, -5%);
+      }
+    }
+    
+    @keyframes pulseGreen {
+      0%, 100% {
+        transform: scale(1) translate(0, 0);
+      }
+      50% {
+        transform: scale(1.15) translate(-3%, 3%);
+      }
+    }
+    
+    @keyframes pulseBlue {
+      0%, 100% {
+        transform: scale(1) translate(0, 0);
+      }
+      50% {
+        transform: scale(1.1) translate(-5%, 5%);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="sber-gradient-bg"><div class="gradient-layer"></div></div>
+  <div class="info">Анимированный логотип Сбера</div>
+  <div id="canvas-container"></div>
+  <div class="controls">
+    <button class="btn" id="glassBtn">Снег</button>
+    <button class="btn" id="morphBtn">Морфинг</button>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
